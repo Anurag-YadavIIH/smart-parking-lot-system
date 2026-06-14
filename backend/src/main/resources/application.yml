@@ -1,0 +1,30 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: parking
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/parking
+    username: postgres
+    password: parking
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      # Docker Desktop on Windows occasionally drops the very first connection on a fresh
+      # pool. -1 skips Hikari's single synchronous fail-fast probe at startup and falls back
+      # to getConnection()'s normal retrying acquisition instead.
+      initialization-fail-timeout: -1
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    defer-datasource-initialization: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  sql:
+    init:
+      mode: always

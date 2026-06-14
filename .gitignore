@@ -1,0 +1,16 @@
+# Backend (Maven)
+backend/target/
+
+# Frontend (Node/Vite) — frontend/ has its own .gitignore too
+frontend/node_modules/
+frontend/dist/
+
+# Claude Code local session state
+.claude/
+
+# IDE / OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+*.iml
